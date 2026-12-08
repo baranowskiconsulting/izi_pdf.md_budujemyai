@@ -11,6 +11,7 @@ Adres: **https://pdf.md.budujemyai.pl**
 - **PDF → MD**: nagłówki (po wielkości czcionki), akapity, listy (także z kropkami rysowanymi przez Chrome/Word), zadania ☐/☑, pogrubienie, kursywa, kod, linki, proste tabele, cytaty. Usuwa numery stron i powtarzające się stopki, skleja dzielone wyrazy, rozpoznaje układ dwukolumnowy.
 - **MD → PDF**: A4 z polskimi literami, nagłówki z zakładkami PDF, listy (zagnieżdżone i zadaniowe), tabele, cytaty, kod, linki, obrazki. Notatki z Obsidiana: frontmatter, `[[linki]]`, `![[obrazki]]`, callouty, `==zakreślenia==`. Strzałki i znaczki (→ ✔ ★) z czcionek zapasowych, emoji bez odpowiednika są pomijane.
 - Kilka plików naraz, przeciąganie, wklejanie tekstu Markdown, pobieranie, kopiowanie, udostępnianie.
+- Polityka prywatności z opisem „jak to działa” (`app/polityka-prywatnosci.html`), dostępna też offline.
 - **Android**: po instalacji aplikacja jest w menu *Udostępnij* (np. PDF z Gmaila → izi).
 - **Komputer**: po instalacji z Chrome/Edge — skrót na pulpicie, *Otwórz za pomocą* dla `.pdf` i `.md`.
 

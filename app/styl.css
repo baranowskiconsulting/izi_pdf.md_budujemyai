@@ -203,3 +203,24 @@ main { max-width: 860px; margin: 0 auto; padding: 8px 18px 40px; }
 }
 .wiersz-adresu code { flex: 1 1 180px; font-size: 14px; word-break: break-all; }
 .okno-stopka { display: flex; justify-content: flex-end; margin-top: 16px; }
+
+/* ---------- polityka prywatności ---------- */
+a.marka { color: inherit; text-decoration: none; }
+.dok { max-width: 760px; line-height: 1.6; }
+.dok h1 { font-size: 26px; line-height: 1.25; margin: 18px 0 4px; letter-spacing: -.01em; }
+.dok h2 { font-size: 19px; margin: 28px 0 8px; }
+.dok p, .dok li { font-size: 16px; }
+.dok ul, .dok ol { padding-left: 22px; }
+.dok li { margin: 6px 0; }
+.dok .meta { color: var(--slaby); font-size: 14px; margin-top: 0; }
+.wazne {
+  background: var(--akcent-tlo); border: 1px solid var(--linia); border-radius: 14px;
+  padding: 4px 18px 8px; margin: 18px 0;
+}
+.stopka { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--linia); color: var(--slaby); font-size: 14px; }
+.stopka p { font-size: 14px; }
+.prywatnosc a { white-space: nowrap; }
+@media (max-width: 600px) {
+  .dok h1 { font-size: 22px; }
+  .gora > .przycisk { padding: 5px 10px; }
+}

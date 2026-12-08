@@ -1,11 +1,11 @@
 // Service worker izi_pdf/.md: aplikacja działa bez internetu i przyjmuje pliki udostępnione z Androida.
 // Nowa wersja: node narzedzia/wersja.mjs X.Y.Z (zmienia też tę linię).
-const WERSJA = '1.0.1';
+const WERSJA = '1.0.2';
 const PAMIEC = 'izi-' + WERSJA;
 const UDOSTEPNIONE = 'izi-udostepnione';
 
 const SKORUPA = [
-  './', 'index.html', 'styl.css', 'aplikacja.js', 'md-do-pdf.js', 'pdf-do-md.js', 'instalacja.js',
+  './', 'index.html', 'polityka-prywatnosci.html', 'styl.css', 'aplikacja.js', 'md-do-pdf.js', 'pdf-do-md.js', 'instalacja.js',
   'manifest.webmanifest', 'wersja.txt',
   'ikony/ikona-192.png', 'ikony/ikona-512.png', 'ikony/ikona-maskowalna-192.png', 'ikony/ikona-maskowalna-512.png',
   'ikony/favicon-48.png', 'ikony/apple-touch-icon.png',
@@ -63,13 +63,13 @@ self.addEventListener('fetch', (e) => {
     if (['localhost', '127.0.0.1'].includes(location.hostname)) {
       try {
         const odp = await fetch(zadanie);
-        if (odp.ok && odp.type === 'basic') pamiec.put(zadanie.mode === 'navigate' ? 'index.html' : zadanie, odp.clone());
+        if (odp.ok && odp.type === 'basic') pamiec.put(zadanie, odp.clone());
         return odp;
       } catch { /* bez sieci: pamięć poniżej */ }
     }
-    const zapisany = zadanie.mode === 'navigate'
-      ? await pamiec.match('index.html')
-      : await pamiec.match(zadanie, { ignoreSearch: true });
+    // każda strona z pamięci pod własnym adresem; nieznany adres w aplikacji -> strona główna
+    const zapisany = await pamiec.match(zadanie, { ignoreSearch: true })
+      || (zadanie.mode === 'navigate' ? await pamiec.match('index.html') : undefined);
     if (zapisany) return zapisany;
     const odp = await fetch(zadanie);
     // reszta (czcionki zapasowe, mapy znaków, wasm) trafia do pamięci przy pierwszym użyciu
