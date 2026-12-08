@@ -1,0 +1,20 @@
+{
+  "name": "izi_pdf.md_budujemyai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "izi_pdf/.md BudujemyAI: konwerter PDF -> Markdown i Markdown -> PDF w przegladarce (PWA)",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "vendor": "node narzedzia/vendor.mjs",
+    "test": "node --test testy/*.test.mjs"
+  },
+  "devDependencies": {
+    "@expo-google-fonts/noto-sans-math": "0.4.2",
+    "@expo-google-fonts/noto-sans-symbols-2": "0.4.1",
+    "@expo-google-fonts/roboto-mono": "0.4.2",
+    "markdown-it": "15.0.3",
+    "pdfjs-dist": "6.5.438",
+    "pdfmake": "0.3.16"
+  }
+}

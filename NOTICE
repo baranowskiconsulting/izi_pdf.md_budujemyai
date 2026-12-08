@@ -1,0 +1,24 @@
+izi_pdf/.md BudujemyAI
+Copyright 2026 Daniel Baranowski, BudujemyAI
+
+This product is licensed under the Apache License, Version 2.0
+(see the LICENSE file).
+
+This product bundles the following third-party software and fonts in
+app/vendor/. Their full license texts are in app/vendor/licencje/ and
+app/vendor/wasm/LICENSE_*.
+
+- PDF.js 6.5.438 (pdfjs-dist), https://github.com/mozilla/pdf.js
+  Copyright Mozilla Foundation. Apache License 2.0.
+  Includes OpenJPEG, JBIG2 and QCMS decoders (app/vendor/wasm/), each under
+  the license in its LICENSE_* file.
+- pdfmake 0.3.16, https://github.com/bpampuch/pdfmake
+  Copyright (c) 2014-2015 bpampuch, 2016-2026 liborm85. MIT License.
+- markdown-it 15.0.3, https://github.com/markdown-it/markdown-it
+  Copyright (c) 2014 Vitaly Puzrin, Alex Kocharin. MIT License.
+- Roboto (Regular, Medium, Italic, MediumItalic), Google. Apache License 2.0
+  (as distributed with pdfmake).
+- Roboto Mono, Copyright 2015 The Roboto Mono Project Authors.
+  SIL Open Font License 1.1.
+- Noto Sans Symbols 2 and Noto Sans Math, Copyright 2022 The Noto Project
+  Authors. SIL Open Font License 1.1.

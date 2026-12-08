@@ -1,0 +1,194 @@
+:root {
+  --tlo: #f4f3f0;
+  --karta: #ffffff;
+  --tekst: #17171a;
+  --slaby: #5d5c66;
+  --linia: #d9d6cf;
+  --akcent: #5b43d6;
+  --akcent-tlo: #ebe7fd;
+  --akcent-tekst: #ffffff;
+  --ok: #1d7a4a;
+  --blad: #b3261e;
+  --blad-tlo: #fbe9e7;
+  --pre: #f6f5f2;
+  --cien: 0 1px 2px rgba(0, 0, 0, .06), 0 6px 20px rgba(0, 0, 0, .05);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tlo: #141416;
+    --karta: #1e1e22;
+    --tekst: #ececf1;
+    --slaby: #a3a2ad;
+    --linia: #34333a;
+    --akcent: #9d8cff;
+    --akcent-tlo: #2a2546;
+    --akcent-tekst: #141416;
+    --ok: #6fd39c;
+    --blad: #ff8a80;
+    --blad-tlo: #3a1f1d;
+    --pre: #18181b;
+    --cien: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 20px rgba(0, 0, 0, .3);
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--tlo);
+  color: var(--tekst);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+button, input, textarea { font: inherit; color: inherit; }
+code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .9em; }
+a { color: var(--akcent); }
+
+/* ---------- góra ---------- */
+.gora {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  max-width: 860px; margin: 0 auto; padding: 14px 18px 6px;
+}
+.marka { display: flex; align-items: center; gap: 10px; }
+.marka img { border-radius: 9px; }
+.marka h1 { margin: 0; font-size: 18px; line-height: 1.1; letter-spacing: -.01em; }
+.marka p { margin: 0; font-size: 12px; color: var(--slaby); }
+.gora-przyciski { display: flex; gap: 8px; }
+
+main { max-width: 860px; margin: 0 auto; padding: 8px 18px 40px; }
+
+/* ---------- przyciski ---------- */
+.przycisk {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 8px 16px;
+  border: 1px solid var(--linia); border-radius: 10px;
+  background: var(--karta); color: var(--tekst);
+  cursor: pointer; font-weight: 500; text-decoration: none; white-space: nowrap;
+  transition: border-color .15s, background .15s;
+}
+.przycisk:hover { border-color: var(--akcent); }
+.przycisk:focus-visible, .strefa:focus-visible { outline: 3px solid var(--akcent); outline-offset: 2px; }
+.przycisk.glowny { background: var(--akcent); border-color: var(--akcent); color: var(--akcent-tekst); }
+.przycisk.glowny:hover { filter: brightness(1.08); }
+.przycisk.maly { min-height: 34px; padding: 5px 12px; font-size: 14px; }
+.przycisk.okragly { width: 34px; padding: 0; border-radius: 50%; }
+.przycisk:disabled { opacity: .5; cursor: default; }
+
+/* ---------- strefa wyboru ---------- */
+.strefa {
+  background: var(--karta); border: 2px dashed var(--linia); border-radius: 18px;
+  padding: 28px 20px; text-align: center; box-shadow: var(--cien);
+}
+.strefa.nad { border-color: var(--akcent); background: var(--akcent-tlo); }
+.strefa h2 { margin: 10px 0 4px; font-size: 20px; letter-spacing: -.01em; }
+.strefa p { margin: 4px 0; color: var(--slaby); }
+.strefa-ikony { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; }
+.strefa-ikony span { background: var(--akcent-tlo); color: var(--akcent); border-radius: 8px; padding: 4px 10px; font-size: 14px; }
+.strefa-ikony b { color: var(--slaby); font-size: 20px; }
+.strefa-przyciski { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 16px 0 10px; }
+.prywatnosc { font-size: 13px; }
+
+/* ---------- wklejanie ---------- */
+.wklejanie {
+  margin-top: 14px; background: var(--karta); border: 1px solid var(--linia); border-radius: 14px;
+  padding: 14px; box-shadow: var(--cien);
+}
+.wklejanie label { display: block; font-weight: 600; margin-bottom: 6px; }
+.wklejanie textarea {
+  width: 100%; min-height: 180px; resize: vertical;
+  border: 1px solid var(--linia); border-radius: 10px; padding: 10px; background: var(--pre);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 14px; line-height: 1.45;
+}
+.wiersz { display: flex; gap: 10px; margin-top: 10px; }
+.wiersz input { flex: 1; min-width: 0; border: 1px solid var(--linia); border-radius: 10px; padding: 8px 12px; background: var(--pre); }
+
+/* ---------- lista wyników ---------- */
+.lista { display: grid; gap: 12px; margin-top: 18px; }
+.plik {
+  background: var(--karta); border: 1px solid var(--linia); border-radius: 14px;
+  padding: 14px; box-shadow: var(--cien); min-width: 0;
+}
+.plik-gora { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.znaczek {
+  flex: none; font-size: 12px; font-weight: 700; border-radius: 7px; padding: 3px 8px;
+  background: var(--akcent-tlo); color: var(--akcent); white-space: nowrap;
+}
+.plik-nazwy { min-width: 0; flex: 1; }
+.plik-nazwa { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.plik-stan { font-size: 13px; color: var(--slaby); }
+.plik.gotowy .plik-stan { color: var(--ok); }
+.plik.blad { border-color: var(--blad); }
+.plik.blad .plik-stan { color: var(--blad); }
+.plik-akcje { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pasek { height: 4px; border-radius: 4px; background: var(--akcent-tlo); margin-top: 10px; overflow: hidden; }
+.pasek i { display: block; height: 100%; width: 0; background: var(--akcent); transition: width .2s; }
+.pasek.ciagly i { width: 35%; animation: ruch 1.1s ease-in-out infinite; }
+@keyframes ruch { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+.podglad {
+  margin-top: 12px; border: 1px solid var(--linia); border-radius: 10px; background: var(--pre);
+  max-height: 420px; overflow: auto;
+}
+.podglad pre {
+  margin: 0; padding: 12px; white-space: pre-wrap; word-break: break-word;
+  font: 13px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+.podglad iframe { display: block; width: 100%; height: 560px; border: 0; }
+.podglad.pdf { max-height: none; overflow: hidden; }
+.lista-stopka { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+
+/* ---------- warstwa upuszczania i komunikat ---------- */
+.upusc {
+  position: fixed; inset: 0; z-index: 20; display: grid; place-items: center;
+  background: rgba(91, 67, 214, .18); backdrop-filter: blur(2px); pointer-events: none;
+}
+.upusc div { background: var(--akcent); color: var(--akcent-tekst); padding: 14px 24px; border-radius: 14px; font-weight: 700; }
+.komunikat {
+  position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 30;
+  background: var(--tekst); color: var(--tlo); padding: 10px 16px; border-radius: 10px; font-size: 14px;
+  max-width: calc(100vw - 32px); box-shadow: var(--cien);
+}
+
+/* ---------- okno pomocy ---------- */
+.okno {
+  border: 1px solid var(--linia); border-radius: 16px; background: var(--karta); color: var(--tekst);
+  width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 40px); padding: 18px 20px; box-shadow: var(--cien);
+}
+.okno::backdrop { background: rgba(0, 0, 0, .4); }
+.okno h2 { margin: 0 0 8px; font-size: 19px; }
+.okno h3 { margin: 16px 0 6px; font-size: 15px; }
+.okno ul { margin: 0; padding-left: 18px; }
+.okno li { margin: 6px 0; font-size: 15px; }
+.okno-zamknij { float: right; margin: -4px -6px 0 8px; }
+.wersja { font-size: 13px; color: var(--slaby); margin: 16px 0 0; }
+
+/* ---------- telefon ---------- */
+@media (max-width: 600px) {
+  .gora { padding: 10px 14px 4px; }
+  main { padding: 6px 14px 32px; }
+  .strefa { padding: 20px 14px; border-radius: 16px; }
+  .strefa h2 { font-size: 17px; }
+  .na-komputer { display: none; }
+  .strefa-przyciski .przycisk { flex: 1 1 140px; }
+  .plik { padding: 12px; }
+  .plik-akcje .przycisk { flex: 1 1 auto; }
+  .podglad { max-height: 50dvh; }
+  .podglad.pdf { display: none; }
+}
+/* telefon trzymany poziomo: niska strefa wyboru, żeby wyniki były od razu widać */
+@media (max-height: 500px) {
+  .strefa { padding: 12px 14px; }
+  .strefa-ikony { display: none; }
+  .strefa h2 { margin-top: 0; font-size: 16px; }
+  .strefa-przyciski { margin: 10px 0 6px; }
+  .gora { padding-top: 8px; }
+}
+@media (pointer: coarse) {
+  .na-komputer { display: none; }
+  .podglad.pdf { display: none; }
+  .przycisk { min-height: 44px; }
+  .przycisk.maly { min-height: 38px; }
+  .przycisk.okragly { width: 38px; }
+}

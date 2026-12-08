@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https: data: blob:; worker-src 'self' blob:; frame-src blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>izi_pdf/.md BudujemyAI</title>
+  <meta name="description" content="Zamiana PDF na Markdown (.md) i Markdown na PDF. Pliki zostają na Twoim urządzeniu.">
+  <meta name="theme-color" content="#5b43d6">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="ikony/favicon-48.png">
+  <link rel="apple-touch-icon" href="ikony/apple-touch-icon.png">
+  <link rel="stylesheet" href="styl.css">
+  <script type="module" src="aplikacja.js"></script>
+</head>
+<body>
+  <header class="gora">
+    <div class="marka">
+      <img src="ikony/ikona-192.png" alt="" width="36" height="36">
+      <div>
+        <h1>izi_pdf/.md</h1>
+        <p>BudujemyAI</p>
+      </div>
+    </div>
+    <div class="gora-przyciski">
+      <button id="zainstaluj" class="przycisk maly" hidden>Zainstaluj</button>
+      <button id="pomoc" class="przycisk maly okragly" aria-label="Pomoc" title="Pomoc">?</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="strefa" class="strefa" tabindex="0">
+      <div class="strefa-ikony" aria-hidden="true"><span>PDF</span><b>⇄</b><span>MD</span></div>
+      <h2>Zamień PDF na Markdown albo Markdown na PDF</h2>
+      <p class="na-komputer">Przeciągnij tu pliki <b>.pdf</b> lub <b>.md</b> (kilka naraz)</p>
+      <div class="strefa-przyciski">
+        <label class="przycisk glowny">
+          Wybierz pliki
+          <input id="wybor" type="file" multiple accept=".pdf,.md,.markdown,.txt,application/pdf,text/markdown,text/plain,image/*" hidden>
+        </label>
+        <button id="wklej-pokaz" class="przycisk">Wklej tekst .md</button>
+      </div>
+      <p class="prywatnosc">🔒 Pliki nie opuszczają Twojego urządzenia — wszystko dzieje się w przeglądarce.</p>
+    </section>
+
+    <section id="wklejanie" class="wklejanie" hidden>
+      <label for="wklej-tekst">Tekst Markdown</label>
+      <textarea id="wklej-tekst" rows="8" placeholder="# Tytuł&#10;&#10;Wklej tu notatkę z Obsidiana, ChatGPT albo Claude…"></textarea>
+      <div class="wiersz">
+        <input id="wklej-nazwa" type="text" aria-label="Nazwa pliku PDF" placeholder="nazwa pliku (domyślnie z tytułu)">
+        <button id="wklej-zrob" class="przycisk glowny">Zrób PDF</button>
+      </div>
+    </section>
+
+    <section id="lista" class="lista" aria-live="polite"></section>
+    <div class="lista-stopka" id="lista-stopka" hidden>
+      <button id="pobierz-wszystkie" class="przycisk maly">Pobierz wszystkie</button>
+      <button id="wyczysc" class="przycisk maly">Wyczyść listę</button>
+    </div>
+  </main>
+
+  <div id="upusc" class="upusc" hidden><div>Upuść pliki tutaj</div></div>
+  <div id="komunikat" class="komunikat" role="status" hidden></div>
+
+  <dialog id="okno-pomocy" class="okno">
+    <form method="dialog" class="okno-zamknij"><button class="przycisk maly okragly" aria-label="Zamknij">✕</button></form>
+    <h2>Jak to działa</h2>
+    <ul>
+      <li><b>PDF → MD:</b> odczytuje tekst z PDF i układa go w Markdown — nagłówki, akapity, listy, pogrubienia, linki, proste tabele i kod.</li>
+      <li><b>MD → PDF:</b> robi czytelny PDF A4 z polskimi literami. Rozumie też notatki z Obsidiana (linki <code>[[…]]</code>, callouty, frontmatter).</li>
+      <li><b>Obrazki w .md:</b> wybierz je razem z plikiem .md (tak samo nazwane jak w notatce). Obrazki z internetu dołączają się, jeśli serwer na to pozwala.</li>
+      <li><b>Prywatność:</b> nic nie jest wysyłane na serwer. Aplikacja działa też bez internetu.</li>
+    </ul>
+    <h3>Ograniczenia</h3>
+    <ul>
+      <li>Skany (PDF ze zdjęć stron) nie mają tekstu — tych nie odczyta (brak OCR).</li>
+      <li>Złożone tabele i nietypowe układy mogą wyjść jako zwykły tekst. Zawsze rzuć okiem na wynik.</li>
+    </ul>
+    <h3>Instalacja</h3>
+    <ul>
+      <li><b>Android (Chrome):</b> menu ⋮ → <i>Dodaj do ekranu głównego</i> → <i>Zainstaluj</i>. Potem PDF z Gmaila czy Dysku możesz <i>Udostępnić</i> prosto do izi.</li>
+      <li><b>Komputer (Chrome / Edge):</b> ikonka instalacji w pasku adresu albo przycisk <i>Zainstaluj</i> u góry. Dostaniesz skrót na pulpicie i w menu Start, a pliki .pdf i .md otworzysz przez <i>Otwórz za pomocą</i>.</li>
+    </ul>
+    <p class="wersja">Wersja <span id="wersja">1.0.0</span> · <a href="https://budujemyai.pl" target="_blank" rel="noopener">BudujemyAI</a></p>
+  </dialog>
+</body>
+</html>

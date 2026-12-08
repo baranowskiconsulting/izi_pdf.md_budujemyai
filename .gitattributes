@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+app/vendor/** -text
+*.png binary
+*.ttf binary
+*.wasm binary
