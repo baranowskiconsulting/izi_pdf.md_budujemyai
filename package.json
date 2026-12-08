@@ -1,6 +1,6 @@
 {
   "name": "izi_pdf.md_budujemyai",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "izi_pdf/.md BudujemyAI: konwerter PDF -> Markdown i Markdown -> PDF w przegladarce (PWA)",
   "license": "Apache-2.0",

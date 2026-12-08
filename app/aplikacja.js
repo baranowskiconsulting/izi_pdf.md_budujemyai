@@ -1,6 +1,7 @@
 // izi_pdf/.md BudujemyAI — interfejs. Wszystko dzieje się w przeglądarce, nic nie jest wysyłane.
 import { mdNaDokument, zrodlaObrazkow } from './md-do-pdf.js';
 import { pdfNaMd } from './pdf-do-md.js';
+import { rodzajPrzegladarki, instrukcjaInstalacji } from './instalacja.js';
 
 const BAZA = new URL('./', location.href).href;
 const $ = (id) => document.getElementById(id);
@@ -375,19 +376,51 @@ $('okno-pomocy').addEventListener('click', (e) => {
   if (e.target === e.currentTarget) e.currentTarget.close(); // klik w tło zamyka
 });
 
-// instalacja (Chrome / Edge)
+// instalacja: Chrome i Edge mają własne okno, inne przeglądarki dostają instrukcję
 let prosbaInstalacji = null;
+const zainstalowana = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+$('zainstaluj').hidden = zainstalowana;
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   prosbaInstalacji = e;
   $('zainstaluj').hidden = false;
 });
+
+function pokazInstrukcje() {
+  const rodzaj = rodzajPrzegladarki(navigator.userAgent, navigator.maxTouchPoints > 1);
+  const { tytul, kroki, uwaga, kopiujAdres } = instrukcjaInstalacji(rodzaj);
+  const tresc = $('instalacja-tresc');
+  const lista = element('ol');
+  for (const k of kroki) lista.append(element('li', '', k));
+  tresc.replaceChildren(element('h2', '', tytul), lista, element('p', 'uwaga', uwaga));
+  if (kopiujAdres) {
+    const adres = location.origin + '/';
+    const wiersz = element('div', 'wiersz-adresu');
+    wiersz.append(element('code', '', adres), przycisk('Kopiuj adres', async () => {
+      try {
+        await navigator.clipboard.writeText(adres);
+        komunikat('Skopiowano adres — wklej go w Edge albo Chrome.');
+      } catch {
+        komunikat('Nie udało się skopiować — przepisz adres ręcznie.');
+      }
+    }, 'przycisk maly glowny'));
+    tresc.append(wiersz);
+  }
+  $('okno-instalacji').showModal();
+}
+
 $('zainstaluj').addEventListener('click', async () => {
-  if (!prosbaInstalacji) return;
+  if (!prosbaInstalacji) {
+    pokazInstrukcje();
+    return;
+  }
   prosbaInstalacji.prompt();
-  await prosbaInstalacji.userChoice;
+  const { outcome } = await prosbaInstalacji.userChoice;
   prosbaInstalacji = null;
-  $('zainstaluj').hidden = true;
+  if (outcome === 'accepted') $('zainstaluj').hidden = true;
+});
+$('okno-instalacji').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) e.currentTarget.close();
 });
 window.addEventListener('appinstalled', () => {
   $('zainstaluj').hidden = true;

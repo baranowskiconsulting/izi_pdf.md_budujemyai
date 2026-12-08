@@ -192,3 +192,14 @@ main { max-width: 860px; margin: 0 auto; padding: 8px 18px 40px; }
   .przycisk.maly { min-height: 38px; }
   .przycisk.okragly { width: 38px; }
 }
+
+/* ---------- okno instalacji ---------- */
+#instalacja-tresc ol { margin: 4px 0 0; padding-left: 22px; }
+#instalacja-tresc li { margin: 8px 0; font-size: 15px; }
+#instalacja-tresc .uwaga { color: var(--slaby); font-size: 14px; margin: 12px 0 0; }
+.wiersz-adresu {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px;
+  padding: 10px 12px; border: 1px solid var(--linia); border-radius: 10px; background: var(--pre);
+}
+.wiersz-adresu code { flex: 1 1 180px; font-size: 14px; word-break: break-all; }
+.okno-stopka { display: flex; justify-content: flex-end; margin-top: 16px; }

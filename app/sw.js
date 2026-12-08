@@ -1,11 +1,11 @@
 // Service worker izi_pdf/.md: aplikacja działa bez internetu i przyjmuje pliki udostępnione z Androida.
 // Nowa wersja: node narzedzia/wersja.mjs X.Y.Z (zmienia też tę linię).
-const WERSJA = '1.0.0';
+const WERSJA = '1.0.1';
 const PAMIEC = 'izi-' + WERSJA;
 const UDOSTEPNIONE = 'izi-udostepnione';
 
 const SKORUPA = [
-  './', 'index.html', 'styl.css', 'aplikacja.js', 'md-do-pdf.js', 'pdf-do-md.js',
+  './', 'index.html', 'styl.css', 'aplikacja.js', 'md-do-pdf.js', 'pdf-do-md.js', 'instalacja.js',
   'manifest.webmanifest', 'wersja.txt',
   'ikony/ikona-192.png', 'ikony/ikona-512.png', 'ikony/ikona-maskowalna-192.png', 'ikony/ikona-maskowalna-512.png',
   'ikony/favicon-48.png', 'ikony/apple-touch-icon.png',
