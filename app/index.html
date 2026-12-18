@@ -4,8 +4,151 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https: data: blob:; worker-src 'self' blob:; frame-src blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <title>izi_pdf/.md BudujemyAI</title>
-  <meta name="description" content="Zamiana PDF na Markdown (.md) i Markdown na PDF. Pliki zostają na Twoim urządzeniu.">
+  <title>PDF na Markdown i Markdown na PDF — za darmo | izi</title>
+  <meta name="description" content="Zamień PDF na Markdown (.md) dla ChatGPT i Claude albo Markdown na PDF dla klienta. Za darmo i bez konta — pliki nie opuszczają Twojego urządzenia.">
+  <link rel="canonical" href="https://pdf.md.budujemyai.pl/">
+  <meta name="author" content="Daniel Baranowski">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:site_name" content="izi_pdf/.md · BudujemyAI">
+  <meta property="og:url" content="https://pdf.md.budujemyai.pl/">
+  <meta property="og:title" content="PDF na Markdown i Markdown na PDF — za darmo | izi">
+  <meta property="og:description" content="Zamień PDF na Markdown (.md) dla ChatGPT i Claude albo Markdown na PDF dla klienta. Za darmo i bez konta — pliki nie opuszczają Twojego urządzenia.">
+  <meta property="og:image" content="https://pdf.md.budujemyai.pl/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="izi_pdf/.md — PDF na Markdown i Markdown na PDF w przeglądarce">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF na Markdown i Markdown na PDF — za darmo | izi">
+  <meta name="twitter:description" content="Zamień PDF na Markdown (.md) dla ChatGPT i Claude albo Markdown na PDF dla klienta. Za darmo i bez konta — pliki nie opuszczają Twojego urządzenia.">
+  <meta name="twitter:image" content="https://pdf.md.budujemyai.pl/og.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://pdf.md.budujemyai.pl/#aplikacja",
+      "name": "izi_pdf/.md",
+      "alternateName": [
+        "izi",
+        "izi PDF MD"
+      ],
+      "url": "https://pdf.md.budujemyai.pl/",
+      "description": "Zamień PDF na Markdown (.md) dla ChatGPT i Claude albo Markdown na PDF dla klienta. Za darmo i bez konta — pliki nie opuszczają Twojego urządzenia.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows, macOS, Linux, Android",
+      "browserRequirements": "Przeglądarka z JavaScriptem: Chrome, Edge (instalacja aplikacji), także inne nowoczesne przeglądarki",
+      "inLanguage": "pl",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "PLN"
+      },
+      "featureList": [
+        "PDF na Markdown: nagłówki, listy, tabele, pogrubienia, linki i kod",
+        "Usuwanie numerów stron i powtarzających się stopek",
+        "Markdown na PDF A4 z polskimi literami, tabelami i obrazkami",
+        "Notatki z Obsidiana: frontmatter, linki [[…]], callouty, obrazki",
+        "Kilka plików naraz, wklejanie tekstu z czatu AI",
+        "Działa bez internetu, instalacja na komputerze i Androidzie",
+        "Pliki nie opuszczają urządzenia"
+      ],
+      "image": "https://pdf.md.budujemyai.pl/og.png",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sameAs": [
+        "https://github.com/baranowskiconsulting/izi_pdf.md_budujemyai"
+      ],
+      "author": {
+        "@id": "https://danielbaranowski.pl/#daniel"
+      },
+      "publisher": {
+        "@id": "https://budujemyai.pl/#organizacja"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://danielbaranowski.pl/#daniel",
+      "name": "Daniel Baranowski",
+      "url": "https://danielbaranowski.pl/",
+      "jobTitle": "Twórca projektu BudujemyAI, konsultant wdrożeń AI"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://budujemyai.pl/#organizacja",
+      "name": "BudujemyAI",
+      "url": "https://budujemyai.pl/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://pdf.md.budujemyai.pl/#strona",
+      "url": "https://pdf.md.budujemyai.pl/",
+      "name": "izi_pdf/.md",
+      "inLanguage": "pl",
+      "publisher": {
+        "@id": "https://budujemyai.pl/#organizacja"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://pdf.md.budujemyai.pl/#pytania",
+      "inLanguage": "pl",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Czy moje pliki są wysyłane na serwer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nie. Zamiana PDF na Markdown i Markdown na PDF dzieje się w Twojej przeglądarce, na Twoim komputerze albo telefonie. Serwer wysyła tylko samą aplikację, a sprawdzisz to w narzędziach przeglądarki (F12, karta Sieć)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy izi jest darmowe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tak. Bez konta, bez reklam i bez zapisu na newsletter. Kod jest otwarty na licencji Apache 2.0 i leży na GitHubie."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy izi działa na telefonie?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tak. Na Androidzie zainstalujesz izi z Chrome i zamienisz PDF prosto z Gmaila przez „Udostępnij”. Na komputerze instalujesz je w Chrome albo Edge, a po pierwszym otwarciu działa też bez internetu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy izi odczyta zeskanowany PDF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nie. Skan to zdjęcia stron bez warstwy tekstu, a izi nie rozpoznaje tekstu ze zdjęć (OCR). Przy takim pliku pokaże jasny komunikat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Co to jest Markdown (.md)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To zwykły tekst z prostymi znakami formatowania: # oznacza nagłówek, ** pogrubienie, a - punkt listy. W tym formacie piszą i najlepiej czytają ChatGPT, Claude i Gemini, a także notatnik Obsidian."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy izi rozumie notatki z Obsidiana?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tak. Przy zamianie na PDF pomija frontmatter, linki [[…]] zamienia na zwykły tekst, callouty na ramki, a obrazki ![[…]] wstawia, jeśli wybierzesz je razem z notatką."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
   <meta name="theme-color" content="#5b43d6">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="ikony/favicon-48.png">
@@ -18,12 +161,15 @@
     <div class="marka">
       <img src="ikony/ikona-192.png" alt="" width="36" height="36">
       <div>
-        <h1>izi_pdf/.md</h1>
+        <p class="marka-nazwa">izi_pdf/.md</p>
         <p>BudujemyAI</p>
       </div>
     </div>
-    <div class="gora-przyciski">
+    <nav class="gora-linki" aria-label="Autor i kod źródłowy">
+      <a class="przycisk maly autor" href="https://danielbaranowski.pl" target="_blank" rel="author noopener" title="Daniel Baranowski — autor izi"><small>Autor:</small><span>Daniel Baranowski</span></a>
       <a class="przycisk maly" href="https://github.com/baranowskiconsulting/izi_pdf.md_budujemyai" target="_blank" rel="noopener" title="Kod izi na GitHubie">RepoGithub</a>
+    </nav>
+    <div class="gora-przyciski">
       <button id="zainstaluj" class="przycisk maly" hidden>Zainstaluj</button>
       <button id="pomoc" class="przycisk maly okragly" aria-label="Pomoc" title="Pomoc">?</button>
     </div>
@@ -32,7 +178,7 @@
   <main>
     <section id="strefa" class="strefa" tabindex="0">
       <div class="strefa-ikony" aria-hidden="true"><span>PDF</span><b>⇄</b><span>MD</span></div>
-      <h2>Zamień PDF na Markdown albo Markdown na PDF</h2>
+      <h1>Zamień PDF na Markdown albo Markdown na PDF</h1>
       <p class="na-komputer">Przeciągnij tu pliki <b>.pdf</b> lub <b>.md</b> (kilka naraz)</p>
       <div class="strefa-przyciski">
         <label class="przycisk glowny">
@@ -57,6 +203,98 @@
     <div class="lista-stopka" id="lista-stopka" hidden>
       <button id="pobierz-wszystkie" class="przycisk maly">Pobierz wszystkie</button>
       <button id="wyczysc" class="przycisk maly">Wyczyść listę</button>
+    </div>
+    <div class="opis">
+      <section aria-labelledby="po-co">
+        <h2 id="po-co">Do czego przyda Ci się izi?</h2>
+        <p class="odpowiedz">izi zamienia dokumenty między PDF a Markdown (.md), czyli formatem, w którym piszą i najlepiej czytają ChatGPT, Claude i Gemini. Dzięki temu nie przepisujesz niczego ręcznie, a Twoje pliki zostają na Twoim urządzeniu.</p>
+        <div class="karty">
+          <article class="karta">
+            <h3>PDF, który AI naprawdę rozumie</h3>
+            <p>Umowa, cennik albo instrukcja w PDF zamienia się w czysty tekst z nagłówkami, listami i tabelami, bez numerów stron i stopek. Wklejasz go do ChatGPT, Claude albo NotebookLM i dostajesz odpowiedzi o właściwy fragment dokumentu.</p>
+          </article>
+          <article class="karta">
+            <h3>Odpowiedź AI gotowa dla klienta</h3>
+            <p>Oferta, procedura albo raport napisany przez AI zamienia się w porządny PDF A4 z polskimi literami i tabelami. Bez kopiowania do Worda i poprawiania gwiazdek.</p>
+          </article>
+          <article class="karta">
+            <h3>Notatki z Obsidiana jako dokument</h3>
+            <p>izi rozumie zapis Obsidiana: frontmatter, linki [[…]], callouty i obrazki. Notatkę wysyłasz jako PDF jednym kliknięciem.</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="pdf-na-md">
+        <h2 id="pdf-na-md">Jak zamienić PDF na Markdown?</h2>
+        <p class="odpowiedz">Wybierz albo przeciągnij plik PDF na górze tej strony. Po chwili dostajesz plik .md do pobrania, skopiowania albo udostępnienia.</p>
+        <ol class="kroki">
+          <li>Kliknij <b>„Wybierz pliki”</b> albo przeciągnij PDF na stronę. Możesz wybrać kilka plików naraz.</li>
+          <li>Poczekaj chwilę. Na zwykłym komputerze 27-stronicowy e-book zamienia się w niecałą sekundę.</li>
+          <li>Kliknij <b>„Pobierz .md”</b>, <b>„Kopiuj tekst”</b> albo <b>„Udostępnij”</b> i wklej tekst tam, gdzie go potrzebujesz.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="md-na-pdf">
+        <h2 id="md-na-pdf">Jak zamienić Markdown na PDF?</h2>
+        <p class="odpowiedz">Wybierz plik .md albo wklej tekst z czatu AI. izi od razu składa z niego PDF A4, który możesz pobrać i wysłać.</p>
+        <ol class="kroki">
+          <li>Wybierz plik <b>.md</b> (razem z obrazkami z notatki) albo kliknij <b>„Wklej tekst .md”</b> i wklej odpowiedź z ChatGPT czy Claude.</li>
+          <li>Przy pliku PDF powstaje od razu, przy wklejonym tekście kliknij <b>„Zrób PDF”</b>.</li>
+          <li>Kliknij <b>„Pobierz .pdf”</b> albo <b>„Udostępnij”</b> i wyślij dokument klientowi.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="porownanie">
+        <h2 id="porownanie">Czym izi różni się od konwerterów online?</h2>
+        <p class="odpowiedz">Wiele darmowych konwerterów wysyła Twój plik na swój serwer i dopiero tam go przerabia. izi robi całą zamianę w Twojej przeglądarce, więc umowa czy faktura nie opuszcza Twojego komputera ani telefonu.</p>
+        <div class="tabela-przewijana">
+          <table class="porownanie">
+            <thead>
+              <tr><th scope="col"></th><th scope="col">izi_pdf/.md</th><th scope="col">Typowy konwerter online</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Gdzie trafia plik</th><td>Tylko do Twojej przeglądarki</td><td>Na serwer firmy, która prowadzi konwerter</td></tr>
+              <tr><th scope="row">Konto i e-mail</th><td>Nie trzeba</td><td>Często wymagane przy większych plikach</td></tr>
+              <tr><th scope="row">Bez internetu</th><td>Działa po pierwszym otwarciu</td><td>Nie działa</td></tr>
+              <tr><th scope="row">Cena</th><td>Za darmo, bez reklam</td><td>Często limit plików albo abonament</td></tr>
+              <tr><th scope="row">Kod</th><td>Otwarty, na GitHubie</td><td>Zwykle zamknięty</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="pytania">
+        <h2 id="pytania">Najczęstsze pytania</h2>
+        <details>
+          <summary>Czy moje pliki są wysyłane na serwer?</summary>
+          <p>Nie. Zamiana PDF na Markdown i Markdown na PDF dzieje się w Twojej przeglądarce, na Twoim komputerze albo telefonie. Serwer wysyła tylko samą aplikację, a sprawdzisz to w narzędziach przeglądarki (F12, karta Sieć).</p>
+        </details>
+        <details>
+          <summary>Czy izi jest darmowe?</summary>
+          <p>Tak. Bez konta, bez reklam i bez zapisu na newsletter. Kod jest otwarty na licencji Apache 2.0 i leży na GitHubie.</p>
+        </details>
+        <details>
+          <summary>Czy izi działa na telefonie?</summary>
+          <p>Tak. Na Androidzie zainstalujesz izi z Chrome i zamienisz PDF prosto z Gmaila przez „Udostępnij”. Na komputerze instalujesz je w Chrome albo Edge, a po pierwszym otwarciu działa też bez internetu.</p>
+        </details>
+        <details>
+          <summary>Czy izi odczyta zeskanowany PDF?</summary>
+          <p>Nie. Skan to zdjęcia stron bez warstwy tekstu, a izi nie rozpoznaje tekstu ze zdjęć (OCR). Przy takim pliku pokaże jasny komunikat.</p>
+        </details>
+        <details>
+          <summary>Co to jest Markdown (.md)?</summary>
+          <p>To zwykły tekst z prostymi znakami formatowania: # oznacza nagłówek, ** pogrubienie, a - punkt listy. W tym formacie piszą i najlepiej czytają ChatGPT, Claude i Gemini, a także notatnik Obsidian.</p>
+        </details>
+        <details>
+          <summary>Czy izi rozumie notatki z Obsidiana?</summary>
+          <p>Tak. Przy zamianie na PDF pomija frontmatter, linki [[…]] zamienia na zwykły tekst, callouty na ramki, a obrazki ![[…]] wstawia, jeśli wybierzesz je razem z notatką.</p>
+        </details>
+      </section>
+
+      <section aria-labelledby="autor" class="o-autorze">
+        <h2 id="autor">Kto zrobił izi?</h2>
+        <p>izi_pdf/.md zbudował <a href="https://danielbaranowski.pl" rel="author">Daniel Baranowski</a>, twórca projektu <a href="https://budujemyai.pl">BudujemyAI</a> i konsultant wdrożeń AI w małych i średnich firmach. Narzędzie jest darmowe, a jego kod znajdziesz na <a href="https://github.com/baranowskiconsulting/izi_pdf.md_budujemyai">GitHubie</a>. Jak dokładnie działa i co dzieje się z plikami, opisuje <a href="polityka-prywatnosci.html">polityka prywatności</a>.</p>
+      </section>
     </div>
   </main>
 

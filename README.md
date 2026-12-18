@@ -56,6 +56,14 @@ Zmiana wersji bibliotek: popraw wersję w `package.json` → `npm install` → `
    `npx vercel@68.0.0 deploy --prod --yes --scope daniel-baranowski-budujemy-ai` (projekt `pdf-md-budujemyai`).
 3. Domena `pdf.md.budujemyai.pl`: rekord CNAME `pdf.md` w DNS budujemyai.pl na adres podany przez Vercel.
 
+## SEO i wyszukiwarki
+
+- `app/index.html`: tytuł i opis pod frazy „PDF na Markdown / Markdown na PDF”, `canonical`, Open Graph (`app/og.png`, rysuje `narzedzia/og.py`), JSON-LD (`WebApplication`, `WebSite`, `FAQPage`; autor i wydawca z tymi samymi `@id` co na danielbaranowski.pl i budujemyai.pl).
+- Pod narzędziem jest widoczna treść (do czego, jak zamienić, porównanie, pytania, autor). **Pytania FAQ na stronie i w JSON-LD muszą być identyczne** — pilnuje tego `testy/seo.test.mjs`.
+- `app/robots.txt`, `app/sitemap.xml` (przy zmianie treści popraw `lastmod`), `app/llms.txt` (opis dla wyszukiwarek AI).
+- `app/vercel.json` przekierowuje `pdf-md-budujemyai.vercel.app` na domenę.
+- Google Search Console: właściwość „Domena” `budujemyai.pl` obejmuje subdomenę; mapa strony: `https://pdf.md.budujemyai.pl/sitemap.xml`.
+
 ## Licencja
 
 Apache 2.0 — zob. `LICENSE`. Biblioteki i czcionki w `app/vendor/` mają własne licencje (zob. `NOTICE`).

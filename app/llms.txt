@@ -1,0 +1,25 @@
+# izi_pdf/.md
+
+> Darmowy konwerter PDF na Markdown (.md) i Markdown na PDF, który działa w przeglądarce. Pliki nie opuszczają urządzenia użytkownika: cała zamiana dzieje się na jego komputerze albo telefonie.
+
+Strona: https://pdf.md.budujemyai.pl/
+Autor: Daniel Baranowski (https://danielbaranowski.pl), projekt BudujemyAI (https://budujemyai.pl)
+Kod: https://github.com/baranowskiconsulting/izi_pdf.md_budujemyai (licencja Apache 2.0)
+Język: polski
+Cena: za darmo, bez konta, bez reklam
+
+## Co robi
+
+- PDF na Markdown: odczytuje nagłówki (po wielkości czcionki), akapity, listy, zadania, pogrubienia, kursywę, linki, kod i proste tabele. Usuwa numery stron i powtarzające się stopki, skleja wyrazy podzielone na końcu linii, rozpoznaje układ dwukolumnowy. Tak przygotowany tekst dobrze rozumieją ChatGPT, Claude, Gemini i NotebookLM.
+- Markdown na PDF: składa PDF A4 z polskimi literami, nagłówkami, listami, tabelami, cytatami, kodem, linkami i obrazkami. Rozumie notatki z Obsidiana (frontmatter, linki [[…]], callouty, obrazki ![[…]]).
+- Kilka plików naraz, przeciąganie plików, wklejanie tekstu Markdown z czatu AI.
+- Instalacja jak aplikacja: na komputerze w Chrome albo Edge (wtedy też „Otwórz za pomocą” dla plików .pdf i .md), na Androidzie w Chrome (wtedy izi jest w menu „Udostępnij”, np. dla PDF z Gmaila). Po pierwszym otwarciu działa bez internetu.
+
+## Ograniczenia
+
+- Nie odczytuje skanów bez warstwy tekstu (brak OCR).
+- Bardzo złożone tabele i nietypowe układy stron mogą wyjść jako zwykły tekst.
+
+## Prywatność
+
+- Polityka prywatności z opisem „jak to działa”: https://pdf.md.budujemyai.pl/polityka-prywatnosci.html

@@ -54,8 +54,8 @@ a { color: var(--akcent); }
 }
 .marka { display: flex; align-items: center; gap: 10px; }
 .marka img { border-radius: 9px; }
-.marka h1 { margin: 0; font-size: 18px; line-height: 1.1; letter-spacing: -.01em; }
 .marka p { margin: 0; font-size: 12px; color: var(--slaby); }
+.marka p.marka-nazwa { font-size: 18px; color: var(--tekst); }
 .gora-przyciski { display: flex; gap: 8px; }
 
 main { max-width: 860px; margin: 0 auto; padding: 8px 18px 40px; }
@@ -83,7 +83,7 @@ main { max-width: 860px; margin: 0 auto; padding: 8px 18px 40px; }
   padding: 28px 20px; text-align: center; box-shadow: var(--cien);
 }
 .strefa.nad { border-color: var(--akcent); background: var(--akcent-tlo); }
-.strefa h2 { margin: 10px 0 4px; font-size: 20px; letter-spacing: -.01em; }
+.strefa h1, .strefa h2 { margin: 10px 0 4px; font-size: 20px; line-height: 1.3; letter-spacing: -.01em; }
 .strefa p { margin: 4px 0; color: var(--slaby); }
 .strefa-ikony { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; }
 .strefa-ikony span { background: var(--akcent-tlo); color: var(--akcent); border-radius: 8px; padding: 4px 10px; font-size: 14px; }
@@ -169,7 +169,7 @@ main { max-width: 860px; margin: 0 auto; padding: 8px 18px 40px; }
   .gora { padding: 10px 14px 4px; }
   main { padding: 6px 14px 32px; }
   .strefa { padding: 20px 14px; border-radius: 16px; }
-  .strefa h2 { font-size: 17px; }
+  .strefa h1, .strefa h2 { font-size: 17px; }
   .na-komputer { display: none; }
   .strefa-przyciski .przycisk { flex: 1 1 140px; }
   .plik { padding: 12px; }
@@ -181,7 +181,7 @@ main { max-width: 860px; margin: 0 auto; padding: 8px 18px 40px; }
 @media (max-height: 500px) {
   .strefa { padding: 12px 14px; }
   .strefa-ikony { display: none; }
-  .strefa h2 { margin-top: 0; font-size: 16px; }
+  .strefa h1, .strefa h2 { margin-top: 0; font-size: 16px; }
   .strefa-przyciski { margin: 10px 0 6px; }
   .gora { padding-top: 8px; }
 }
@@ -225,13 +225,53 @@ a.marka { color: inherit; text-decoration: none; }
   .gora > .przycisk { padding: 5px 10px; }
 }
 
-/* ---------- nagłówek na wąskim telefonie: RepoGithub + Zainstaluj + ? muszą się zmieścić ---------- */
-.gora { flex-wrap: wrap; }
+/* ---------- nagłówek: Autor + RepoGithub (linki) obok Zainstaluj i ? ---------- */
+.gora { flex-wrap: wrap; gap: 8px; }
+.marka-nazwa { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.1; letter-spacing: -.01em; color: var(--tekst); }
+.gora-linki { display: flex; gap: 8px; margin-left: auto; }
 .gora-przyciski { flex-wrap: wrap; justify-content: flex-end; }
+.przycisk.autor { flex-direction: column; align-items: flex-start; gap: 0; line-height: 1.12; padding-top: 3px; padding-bottom: 3px; }
+.autor small { font-size: 10.5px; font-weight: 500; color: var(--slaby); }
+.autor span { font-size: 14px; }
 @media (max-width: 600px) {
-  .gora-przyciski { gap: 6px; }
-  .gora-przyciski .przycisk.maly { padding: 5px 9px; font-size: 13px; }
+  /* telefon: logo + Zainstaluj + ? w pierwszym rzędzie, Autor i RepoGithub pod spodem */
+  .gora-linki { order: 3; width: 100%; margin-left: 0; justify-content: flex-end; gap: 6px; }
+  .gora-przyciski, .gora-linki { gap: 6px; }
+  .gora-przyciski .przycisk.maly, .gora-linki .przycisk.maly { padding: 5px 9px; font-size: 13px; }
+  .gora-linki .przycisk.autor { padding-top: 3px; padding-bottom: 3px; }
+  .autor span { font-size: 13px; }
 }
-@media (max-width: 400px) {
-  .marka > div { display: none; } /* zostaje ikona z napisem izi */
+
+/* ---------- treść pod narzędziem (SEO): odpowiedzi, karty, kroki, tabela, pytania ---------- */
+.opis { margin-top: 56px; line-height: 1.6; }
+.opis section { margin-top: 40px; }
+.opis h2 { font-size: 21px; line-height: 1.3; margin: 0 0 8px; letter-spacing: -.01em; }
+.opis h3 { font-size: 16px; margin: 0 0 6px; }
+.opis p { margin: 0 0 10px; }
+.opis .odpowiedz { font-size: 16.5px; }
+.karty { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+.karta { background: var(--karta); border: 1px solid var(--linia); border-radius: 14px; padding: 14px 16px; box-shadow: var(--cien); }
+.karta p { margin: 0; font-size: 15px; color: var(--slaby); }
+.kroki { margin: 10px 0 0; padding-left: 24px; }
+.kroki li { margin: 6px 0; }
+.tabela-przewijana { overflow-x: auto; margin-top: 12px; border: 1px solid var(--linia); border-radius: 12px; background: var(--karta); }
+.porownanie { width: 100%; border-collapse: collapse; font-size: 15px; }
+.porownanie th, .porownanie td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--linia); vertical-align: top; }
+.porownanie tbody tr:last-child th, .porownanie tbody tr:last-child td { border-bottom: 0; }
+.porownanie thead th { font-size: 14px; color: var(--slaby); }
+.porownanie thead th:nth-child(2), .porownanie td:nth-child(2) { color: var(--akcent); font-weight: 600; }
+.porownanie tbody th { font-weight: 600; white-space: nowrap; }
+.opis details { background: var(--karta); border: 1px solid var(--linia); border-radius: 12px; margin-top: 8px; }
+.opis summary { cursor: pointer; padding: 12px 14px; font-weight: 600; list-style-position: inside; }
+.opis details p { padding: 0 14px 12px; margin: 0; color: var(--slaby); }
+.o-autorze { padding: 16px 18px; background: var(--akcent-tlo); border-radius: 14px; }
+@media (max-width: 760px) {
+  .karty { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .opis { margin-top: 40px; }
+  .opis h2 { font-size: 19px; }
+  .opis .odpowiedz { font-size: 16px; }
+  .porownanie { font-size: 14px; }
+  .porownanie tbody th { white-space: normal; }
 }
