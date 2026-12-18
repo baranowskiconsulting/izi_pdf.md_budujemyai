@@ -61,3 +61,13 @@ test('nagłówek: przycisk Autor prowadzi do danielbaranowski.pl, obok RepoGithu
   }
   assert.ok(index.indexOf('class="przycisk maly autor"') < index.indexOf('>RepoGithub<'));
 });
+
+test('vercel.json: adres vercel.app przekierowuje na domenę na stałe, także stronę główną', () => {
+  // „/(.*)”, nie „/:path*” — ta druga postać na Vercelu nie łapie samej strony głównej „/” (sprawdzone 2026-12-19)
+  const v = JSON.parse(czytaj('vercel.json'));
+  const r = v.redirects.find((x) => x.has?.[0]?.value === 'pdf-md-budujemyai.vercel.app');
+  assert.ok(r);
+  assert.equal(r.source, '/(.*)');
+  assert.equal(r.destination, DOMENA + '$1');
+  assert.equal(r.permanent, true);
+});

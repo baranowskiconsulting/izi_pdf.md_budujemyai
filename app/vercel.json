@@ -44,14 +44,14 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "pdf-md-budujemyai.vercel.app"
         }
       ],
-      "destination": "https://pdf.md.budujemyai.pl/:path*",
+      "destination": "https://pdf.md.budujemyai.pl/$1",
       "permanent": true
     }
   ]
