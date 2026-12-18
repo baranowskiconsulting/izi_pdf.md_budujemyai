@@ -224,3 +224,14 @@ a.marka { color: inherit; text-decoration: none; }
   .dok h1 { font-size: 22px; }
   .gora > .przycisk { padding: 5px 10px; }
 }
+
+/* ---------- nagłówek na wąskim telefonie: RepoGithub + Zainstaluj + ? muszą się zmieścić ---------- */
+.gora { flex-wrap: wrap; }
+.gora-przyciski { flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 600px) {
+  .gora-przyciski { gap: 6px; }
+  .gora-przyciski .przycisk.maly { padding: 5px 9px; font-size: 13px; }
+}
+@media (max-width: 400px) {
+  .marka > div { display: none; } /* zostaje ikona z napisem izi */
+}

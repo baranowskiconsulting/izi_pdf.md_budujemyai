@@ -1,6 +1,6 @@
 // Service worker izi_pdf/.md: aplikacja działa bez internetu i przyjmuje pliki udostępnione z Androida.
 // Nowa wersja: node narzedzia/wersja.mjs X.Y.Z (zmienia też tę linię).
-const WERSJA = '1.0.2';
+const WERSJA = '1.0.3';
 const PAMIEC = 'izi-' + WERSJA;
 const UDOSTEPNIONE = 'izi-udostepnione';
 
